@@ -1104,29 +1104,190 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const triggerKonamiEasterEgg = () => {
-        let konamiBanner = document.getElementById('konami-banner');
-        if (!konamiBanner) {
-            konamiBanner = document.createElement('div');
-            konamiBanner.id = 'konami-banner';
-            konamiBanner.className = 'konami-banner';
-            konamiBanner.innerHTML = `
-                <div class="konami-content">
-                    <span class="konami-icon">🎮</span>
-                    <div class="konami-text">
-                        <strong>GAMER &amp; DEVELOPER UNLOCKED!</strong>
-                        <p>Gizli Geliştirici Modunu Buldunuz! Tebrikler! 🎉</p>
-                    </div>
+        launchConfetti(); // Keep the confetti!
+        
+        let snakeModal = document.getElementById('snake-modal');
+        if (snakeModal) snakeModal.remove();
+
+        snakeModal = document.createElement('div');
+        snakeModal.id = 'snake-modal';
+        snakeModal.style.position = 'fixed';
+        snakeModal.style.top = '0';
+        snakeModal.style.left = '0';
+        snakeModal.style.width = '100vw';
+        snakeModal.style.height = '100vh';
+        snakeModal.style.backgroundColor = 'rgba(7, 5, 15, 0.95)';
+        snakeModal.style.zIndex = '100000';
+        snakeModal.style.display = 'flex';
+        snakeModal.style.flexDirection = 'column';
+        snakeModal.style.alignItems = 'center';
+        snakeModal.style.justifyContent = 'center';
+        snakeModal.style.fontFamily = 'monospace';
+        
+        snakeModal.innerHTML = `
+            <div style="color: #06b6d4; font-size: 24px; font-weight: bold; margin-bottom: 20px;">
+                🎮 GAMER UNLOCKED: SNAKE 🎮
+            </div>
+            <div style="position: relative;">
+                <canvas id="snake-canvas" width="400" height="400" style="border: 2px solid #a855f7; background: #000; box-shadow: 0 0 20px rgba(168, 85, 247, 0.5); border-radius: 8px;"></canvas>
+                <div id="snake-game-over" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); color: #ef4444; flex-direction: column; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; border-radius: 8px;">
+                    GAME OVER!
+                    <span id="snake-score-display" style="color: #22c55e; margin: 10px 0;">Score: 0</span>
+                    <button id="snake-restart-btn" style="padding: 8px 16px; background: #a855f7; color: white; border: none; border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 16px; margin-top: 10px; font-weight: bold;">Play Again</button>
                 </div>
-            `;
-            document.body.appendChild(konamiBanner);
-        }
+            </div>
+            <div style="color: #cbd5e1; margin-top: 20px; font-size: 18px;">
+                Score: <span id="snake-score" style="color: #22c55e; font-weight: bold;">0</span>
+            </div>
+            <div style="color: #64748b; margin-top: 10px; font-size: 14px;">
+                Use Arrow Keys to Move
+            </div>
+            <button id="close-snake-btn" style="margin-top: 30px; padding: 10px 20px; background: transparent; border: 1px solid #ef4444; color: #ef4444; cursor: pointer; border-radius: 4px; font-family: inherit; font-size: 16px; transition: all 0.3s;">
+                [ Exit Game ]
+            </button>
+        `;
+        
+        document.body.appendChild(snakeModal);
 
-        konamiBanner.classList.add('active');
-        launchConfetti();
+        const canvas = document.getElementById('snake-canvas');
+        const ctx = canvas.getContext('2d');
+        const scoreEl = document.getElementById('snake-score');
+        const gameOverEl = document.getElementById('snake-game-over');
+        const scoreDisplayEl = document.getElementById('snake-score-display');
+        
+        document.getElementById('close-snake-btn').addEventListener('click', () => {
+            snakeModal.remove();
+            window.removeEventListener('keydown', keydownHandler);
+            cancelAnimationFrame(gameLoopReq);
+        });
 
-        setTimeout(() => {
-            konamiBanner.classList.remove('active');
-        }, 5000);
+        document.getElementById('close-snake-btn').addEventListener('mouseover', (e) => {
+            e.target.style.background = 'rgba(239, 68, 68, 0.1)';
+        });
+        document.getElementById('close-snake-btn').addEventListener('mouseout', (e) => {
+            e.target.style.background = 'transparent';
+        });
+
+        // Snake Game Logic
+        const gridSize = 20;
+        const tileCount = canvas.width / gridSize;
+        
+        let velocityX = 0;
+        let velocityY = -1;
+        let snake = [
+            {x: 10, y: 10},
+            {x: 10, y: 11},
+            {x: 10, y: 12}
+        ];
+        let apple = {x: 15, y: 5};
+        let score = 0;
+        let gameLoopReq;
+        let lastTime = 0;
+        let speed = 100; // ms per frame
+
+        const placeApple = () => {
+            apple.x = Math.floor(Math.random() * tileCount);
+            apple.y = Math.floor(Math.random() * tileCount);
+        };
+
+        const keydownHandler = (e) => {
+            if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) {
+                e.preventDefault(); // prevent scrolling the page
+            }
+            switch(e.key) {
+                case 'ArrowLeft': if (velocityX !== 1) { velocityX = -1; velocityY = 0; } break;
+                case 'ArrowUp': if (velocityY !== 1) { velocityX = 0; velocityY = -1; } break;
+                case 'ArrowRight': if (velocityX !== -1) { velocityX = 1; velocityY = 0; } break;
+                case 'ArrowDown': if (velocityY !== -1) { velocityX = 0; velocityY = 1; } break;
+            }
+        };
+
+        window.addEventListener('keydown', keydownHandler);
+
+        const drawGame = (currentTime) => {
+            if (!document.getElementById('snake-canvas')) return; // Game closed
+            
+            gameLoopReq = requestAnimationFrame(drawGame);
+            
+            if (currentTime - lastTime < speed) return;
+            lastTime = currentTime;
+            
+            // Move Snake
+            const head = {x: snake[0].x + velocityX, y: snake[0].y + velocityY};
+            
+            // Wall Collision
+            if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) {
+                return showGameOver();
+            }
+            
+            // Self Collision
+            for (let i = 0; i < snake.length; i++) {
+                if (snake[i].x === head.x && snake[i].y === head.y) {
+                    return showGameOver();
+                }
+            }
+
+            snake.unshift(head);
+
+            // Apple Collision
+            if (head.x === apple.x && head.y === apple.y) {
+                score += 10;
+                scoreEl.textContent = score;
+                speed = Math.max(40, speed - 2); // get faster
+                placeApple();
+            } else {
+                snake.pop(); // remove tail if no apple eaten
+            }
+
+            // Draw Background
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Grid Lines (optional for better look)
+            ctx.strokeStyle = '#1e293b';
+            for(let i=0; i<=canvas.width; i+=gridSize){
+                ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,canvas.height); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(0,i); ctx.lineTo(canvas.width,i); ctx.stroke();
+            }
+
+            // Draw Apple
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.arc(apple.x * gridSize + gridSize/2, apple.y * gridSize + gridSize/2, gridSize/2 - 2, 0, Math.PI*2);
+            ctx.fill();
+
+            // Draw Snake
+            for (let i = 0; i < snake.length; i++) {
+                if (i === 0) {
+                    ctx.fillStyle = '#06b6d4'; // Head color
+                } else {
+                    ctx.fillStyle = '#22c55e'; // Body color
+                }
+                ctx.fillRect(snake[i].x * gridSize, snake[i].y * gridSize, gridSize - 1, gridSize - 1);
+            }
+        };
+
+        const showGameOver = () => {
+            gameOverEl.style.display = 'flex';
+            scoreDisplayEl.textContent = 'Score: ' + score;
+            cancelAnimationFrame(gameLoopReq);
+        };
+
+        document.getElementById('snake-restart-btn').addEventListener('click', () => {
+            gameOverEl.style.display = 'none';
+            snake = [{x: 10, y: 10}, {x: 10, y: 11}, {x: 10, y: 12}];
+            velocityX = 0;
+            velocityY = -1;
+            score = 0;
+            scoreEl.textContent = '0';
+            speed = 100;
+            placeApple();
+            lastTime = performance.now();
+            gameLoopReq = requestAnimationFrame(drawGame);
+        });
+
+        // Start game
+        gameLoopReq = requestAnimationFrame(drawGame);
     };
 
     // Lightweight Confetti Particle Canvas Burst

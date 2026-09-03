@@ -36,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'nav-about': 'Hakkımda',
             'nav-skills': 'Yetenekler',
             'nav-experience': 'Deneyim',
+            'nav-certificates': 'Sertifikalar',
             'nav-projects': 'Projeler',
             'nav-seminars': 'Seminerler',
             'nav-blog': 'Blog',
@@ -70,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // Experience / Timeline
             'experience-title': 'Deneyim & Eğitim',
+            'certificates-title': 'Sertifikalar',
             'cert-btk-title': 'BTK Akademi - Ağ Temelleri Sertifikası',
             'cert-btk-desc': 'Ağ katmanları (OSI & TCP/IP), yönlendirme (routing), IP adresleme ve ağ altyapı mimarileri üzerine BTK Akademi çevrim içi uzmanlık eğitimini tamamlayarak sertifika almaya hak kazandı. (Sertifika No: 4qguejLvyw)',
             'exp-bt-date': 'Ağu 2026 - Devam Ediyor',
@@ -172,6 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'nav-about': 'About',
             'nav-skills': 'Skills',
             'nav-experience': 'Experience',
+            'nav-certificates': 'Certificates',
             'nav-projects': 'Projects',
             'nav-seminars': 'Seminars',
             'nav-blog': 'Blog',
@@ -206,6 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // Experience / Timeline
             'experience-title': 'Experience & Education',
+            'certificates-title': 'Certificates',
             'cert-btk-title': 'BTK Academy - Network Fundamentals Certificate',
             'cert-btk-desc': 'Successfully completed BTK Academy online training on network layers (OSI & TCP/IP model), routing, IP addressing, and infrastructure architecture. (Certificate ID: 4qguejLvyw)',
             'exp-bt-date': 'Aug 2026 - Present',

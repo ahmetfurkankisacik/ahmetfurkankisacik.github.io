@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'proj-cleanarch-desc': 'Spring Boot 3 katmanlı mimari ilkeleri, DTO veri izolasyonu ve @RestControllerAdvice ile küresel hata yönetimi standartları projesi.',
             'proj-pretier-desc': 'Modern gayrimenkul kiralama ve satın alma süreçlerini yöneten, tam kapsamlı emlak otomasyon web uygulaması.',
             'proj-cert-desc': 'Excel dosyalarından katılımcı listelerini okuyup toplu olarak özelleştirilmiş başarı ve katılım sertifikaları üreten web otomasyon sistemi.',
-            'proj-school-desc': 'Öğrenci, öğretmen ve yönetim panellerini barındıran OOP prensiplerine sadık kalınarak yazılmış Java masaüstü/konsol uygulaması.',
+            'proj-school-desc': 'Yönetici, öğretmen ve öğrenci rolleri için JWT ile korunan, ders programı, not ve toplantı yönetimi sunan Spring Boot REST API projesi.',
             'proj-insurance-desc': 'Araç sigorta poliçesi hesaplama, müşteri yönetimi ve REST API servislerini sunan kurumsal altyapılı Spring Boot uygulaması.',
             'proj-ticket-desc': 'Çok kanallı bilet rezervasyonu, koltuk seçimi ve koltuk durum takibini yöneten Java veri yapıları tabanlı algoritma sistemi.',
             
@@ -247,7 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'proj-cleanarch-desc': 'Spring Boot 3 layered architecture principles, DTO data isolation, and global exception handling standards project.',
             'proj-pretier-desc': 'A comprehensive real-estate automation web application managing modern property rentals and buying lifecycles.',
             'proj-cert-desc': 'A web automation system that reads attendee lists from Excel files and generates customized achievement and participation certificates in bulk.',
-            'proj-school-desc': 'A desktop/console application designed around strict OOP principles, facilitating student, teacher, and class registries.',
+            'proj-school-desc': 'A Spring Boot REST API secured with JWT for admin, teacher, and student roles, covering lesson programs, grades, and meetings.',
             'proj-insurance-desc': 'An enterprise-oriented Spring Boot app calculating dynamic vehicle insurance policy quotes, exposed via REST APIs.',
             'proj-ticket-desc': 'A Java data-structure-based reservation system managing movie and bus ticket booking, checking seat overlaps.',
             
@@ -730,14 +730,14 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         'schoolmanagement': {
             title: 'School Management App',
-            tech: 'Java, OOP Principles, Layered Architecture, File Systems',
+            tech: 'Java 17, Spring Boot, Spring Security, JWT, Spring Data JPA, PostgreSQL, OpenAPI',
             role: {
-                'tr': 'Bireysel Java Geliştiricisi',
-                'en': 'Solo Java Developer'
+                'tr': 'Backend Geliştirici',
+                'en': 'Backend Developer'
             },
             desc: {
-                'tr': 'Okul yönetim süreçlerini (öğrenci, öğretmen, ders kayıtları) en optimum düzeyde modellemek amacıyla yazılmış Java konsol uygulamasıdır. OOP kuralları (Miras alma, Kapsülleme, Çok biçimlilik) en derin seviyede kullanılmış ve katmanlı yazılım yapısı (controller, service, repository) uygulanmıştır.',
-                'en': 'A Java console application demonstrating clean software architecture applied to academic management procedures. Showcases deep implementation of Object Oriented Programming principles (Inheritance, Encapsulation, Polymorphism) and a multi-tiered structural system (controller, service, repository).'
+                'tr': 'Okul yönetim süreçlerini yürüten bir Spring Boot REST API projesidir. Yönetici, müdür, müdür yardımcısı, öğretmen ve öğrenci rolleri JWT ve Spring Security ile ayrılır. Eğitim dönemi, ders, ders programı, öğrenci notu ve toplantı yönetimi katmanlı mimariyle (controller, service, repository) sunulur; veriler PostgreSQL üzerinde tutulur.',
+                'en': 'A Spring Boot REST API for running school operations. Admin, dean, vice dean, teacher, and student roles are separated with JWT and Spring Security. Education terms, lessons, lesson programs, student grades, and meetings are handled in a layered architecture (controller, service, repository) backed by PostgreSQL.'
             },
             img: 'images/software_engineering.webp',
             repoLink: 'https://github.com/ahmetfurkankisacik/School-Managment',
@@ -1039,7 +1039,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="term-line-info">
                         1. <strong style="color:#06b6d4;">Toplu Sertifika Sistemi</strong> (Next.js, Prisma, Excel Parser)<br/>
                         2. <strong style="color:#a855f7;">Pretier Homes</strong> (Spring Boot 3, React, JWT Security)<br/>
-                        3. <strong style="color:#22c55e;">School Management App</strong> (Java, Layered Architecture)<br/>
+                        3. <strong style="color:#22c55e;">School Management App</strong> (Spring Boot REST API, JWT, PostgreSQL)<br/>
                         4. <strong style="color:#eab308;">Vehicle Insurance App</strong> (Spring Boot REST API)
                     </div>
                 `);

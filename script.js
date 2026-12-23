@@ -132,9 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'article-4-title': 'Bir Eğitmenin ve Yazılım Mühendisinin Gözünden: Distributed Tracing & Centralized Logging: Zipkin, ELK Stack ve Prometheus/Grafana İle Mikroservis İzlenebilirliği',
             'article-4-desc': 'Bir eğitmen ve yazılım mühendisinin gözünden: Mikroservis mimarilerinde distributed tracing (Trace ID / Span ID), Zipkin ile istek takibi ve ELK/Grafana ile merkezi izleme standartları rehber makalemiz yayında!',
             'article-5-title': 'Bir Eğitmenin ve Yazılım Mühendisinin Gözünden: Resilience4j & Fault-Tolerance Mimarisi: Circuit Breaker, Rate Limiter ve Bulkhead Standartları',
-            'article-5-desc': 'Bir eğitmen ve yazılım mühendisinin gözünden: Mikroservis mimarilerinde zincirleme kesintileri (Cascading Failures) önleyen Resilience4j Circuit Breaker, Rate Limiter, Bulkhead ve Spring Cloud Config standartları. Yakında yayında.',
-            'article-upcoming-badge': 'Yakında',
-            'article-upcoming-btn': 'Hazırlanıyor...',
+            'article-5-desc': 'Bir eğitmen ve yazılım mühendisinin gözünden: Mikroservis mimarilerinde zincirleme kesintileri (Cascading Failures) önleyen Resilience4j Circuit Breaker, Rate Limiter, Bulkhead ve Spring Cloud Config standartları rehber makalemiz yayında!',
             'blog-read-btn': 'Medium\'da Oku',
             
             // References
@@ -269,9 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'article-4-title': 'From the Perspective of an Instructor & Software Engineer: Distributed Tracing & Centralized Logging with Zipkin, ELK Stack, and Prometheus/Grafana',
             'article-4-desc': 'From the perspective of an instructor and software engineer: Distributed tracing with Trace/Span IDs, request flow tracking with Zipkin, and centralized observability standards guide is now live!',
             'article-5-title': 'From the Perspective of an Instructor & Software Engineer: Resilience4j & Fault-Tolerance Architecture: Circuit Breakers, Rate Limiters, and Bulkheads',
-            'article-5-desc': 'From the perspective of an instructor and software engineer: Resilient microservice standards preventing cascading failures via Resilience4j Circuit Breaker, Rate Limiter, Bulkhead, and Spring Cloud Config. Coming soon.',
-            'article-upcoming-badge': 'Coming Soon',
-            'article-upcoming-btn': 'In Progress...',
+            'article-5-desc': 'From the perspective of an instructor and software engineer: Resilient microservice standards preventing cascading failures via Resilience4j Circuit Breaker, Rate Limiter, Bulkhead, and Spring Cloud Config. The guide is now live!',
             'blog-read-btn': 'Read on Medium',
             
             // References

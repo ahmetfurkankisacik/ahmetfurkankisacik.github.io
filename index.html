@@ -414,10 +414,24 @@
                     <button class="filter-btn active" data-filter="all" data-key="filter-all">Hepsi</button>
                     <button class="filter-btn" data-filter="springboot" data-key="filter-springboot">Spring Boot</button>
                     <button class="filter-btn" data-filter="nextjs" data-key="filter-nextjs">Next.js</button>
-                    <button class="filter-btn" data-filter="java" data-key="filter-java">Pure Java</button>
                 </div>
                 <!-- Projects Grid -->
                 <div class="projects-grid">
+                    <!-- Project: EventDrive OrderStream -->
+                    <div class="project-card" data-category="springboot" data-project-id="eventdrive">
+                        <div class="project-img-wrapper">
+                            <img src="images/eventdrive_cover.svg" alt="EventDrive OrderStream servis akışı" class="project-img" width="1100" height="614" loading="lazy" decoding="async">
+                            <div class="project-overlay">
+                                <span class="project-view-more" data-key="project-view">Detayları Gör</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tag" lang="en">Spring Boot 3 / Kafka</span>
+                            <h3 class="project-card-title">EventDrive OrderStream</h3>
+                            <p class="project-card-desc" data-key="proj-eventdrive-desc">Sipariş, ödeme, stok ve bildirim servislerinin Apache Kafka üzerinden asenkron haberleştiği, Docker ve Kubernetes ile dağıtılabilen e-ticaret mikroservis projesi.</p>
+                        </div>
+                    </div>
+
                     <!-- Project: VaultConfig Resilience -->
                     <div class="project-card" data-category="springboot" data-project-id="vaultconfig">
                         <div class="project-img-wrapper">
@@ -520,36 +534,6 @@
                             <span class="project-tag" lang="en">Spring Boot / JWT</span>
                             <h3 class="project-card-title">School Management App</h3>
                             <p class="project-card-desc" data-key="proj-school-desc">Yönetici, öğretmen ve öğrenci rolleri için JWT ile korunan, ders programı, not ve toplantı yönetimi sunan Spring Boot REST API projesi.</p>
-                        </div>
-                    </div>
-
-                    <!-- Project 3: Vehicle Insurance -->
-                    <div class="project-card" data-category="springboot" data-project-id="vehicleinsurance">
-                        <div class="project-img-wrapper">
-                            <img src="images/backend_systems.webp" alt="Vehicle Insurance App" class="project-img" width="1100" height="614" loading="lazy" decoding="async">
-                            <div class="project-overlay">
-                                <span class="project-view-more" data-key="project-view">Detayları Gör</span>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <span class="project-tag" lang="en">Spring Boot</span>
-                            <h3 class="project-card-title">Vehicle Insurance App</h3>
-                            <p class="project-card-desc" data-key="proj-insurance-desc">Araç sigorta poliçesi hesaplama, müşteri yönetimi ve REST API servislerini sunan kurumsal altyapılı Spring Boot uygulaması.</p>
-                        </div>
-                    </div>
-
-                    <!-- Project 4: Ticket Reservation -->
-                    <div class="project-card" data-category="java" data-project-id="ticketreservation">
-                        <div class="project-img-wrapper">
-                            <img src="images/software_engineering.webp" alt="Ticket Reservation System" class="project-img" width="1100" height="614" loading="lazy" decoding="async">
-                            <div class="project-overlay">
-                                <span class="project-view-more" data-key="project-view">Detayları Gör</span>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <span class="project-tag" lang="en">Pure Java</span>
-                            <h3 class="project-card-title">Ticket Reservation System</h3>
-                            <p class="project-card-desc" data-key="proj-ticket-desc">Çok kanallı bilet rezervasyonu, koltuk seçimi ve koltuk durum takibini yöneten Java veri yapıları tabanlı algoritma sistemi.</p>
                         </div>
                     </div>
                 </div>
@@ -943,6 +927,6 @@
     </a>
 
     <!-- Custom JS -->
-    <script src="script.js?v=4.0"></script>
+    <script src="script.js?v=4.1"></script>
 </body>
 </html>

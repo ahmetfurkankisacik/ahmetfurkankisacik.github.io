@@ -99,7 +99,6 @@ document.addEventListener('DOMContentLoaded', () => {
             'filter-all': 'Hepsi',
             'filter-springboot': 'Spring Boot',
             'filter-nextjs': 'Next.js',
-            'filter-java': 'Pure Java',
             'project-view': 'Detayları Gör',
             'projects-more-git': 'Daha fazla projeye ve kod reposuna GitHub adresimden ulaşabilirsiniz.',
             'proj-telemetry-desc': 'Distributed Tracing (Micrometer/Zipkin), Prometheus & Grafana metrikleri ve ELK merkezi loglama mimarisine sahip izlenebilirlik suite projesi.',
@@ -109,8 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'proj-pretier-desc': 'Modern gayrimenkul kiralama ve satın alma süreçlerini yöneten, tam kapsamlı emlak otomasyon web uygulaması.',
             'proj-cert-desc': 'Excel dosyalarından katılımcı listelerini okuyup toplu olarak özelleştirilmiş başarı ve katılım sertifikaları üreten web otomasyon sistemi.',
             'proj-school-desc': 'Yönetici, öğretmen ve öğrenci rolleri için JWT ile korunan, ders programı, not ve toplantı yönetimi sunan Spring Boot REST API projesi.',
-            'proj-insurance-desc': 'Araç sigorta poliçesi hesaplama, müşteri yönetimi ve REST API servislerini sunan kurumsal altyapılı Spring Boot uygulaması.',
-            'proj-ticket-desc': 'Çok kanallı bilet rezervasyonu, koltuk seçimi ve koltuk durum takibini yöneten Java veri yapıları tabanlı algoritma sistemi.',
+            'proj-eventdrive-desc': 'Sipariş, ödeme, stok ve bildirim servislerinin Apache Kafka üzerinden asenkron haberleştiği, Docker ve Kubernetes ile dağıtılabilen e-ticaret mikroservis projesi.',
             
             // Seminars
             'seminars-title': 'Seminerler & Konferanslar',
@@ -238,7 +236,6 @@ document.addEventListener('DOMContentLoaded', () => {
             'filter-all': 'All',
             'filter-springboot': 'Spring Boot',
             'filter-nextjs': 'Next.js',
-            'filter-java': 'Pure Java',
             'project-view': 'View Details',
             'projects-more-git': 'You can find more projects and repositories on my GitHub page.',
             'proj-telemetry-desc': 'Distributed Tracing with Micrometer/Zipkin, Prometheus & Grafana metrics, and centralized logging observability suite.',
@@ -248,8 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'proj-pretier-desc': 'A comprehensive real-estate automation web application managing modern property rentals and buying lifecycles.',
             'proj-cert-desc': 'A web automation system that reads attendee lists from Excel files and generates customized achievement and participation certificates in bulk.',
             'proj-school-desc': 'A Spring Boot REST API secured with JWT for admin, teacher, and student roles, covering lesson programs, grades, and meetings.',
-            'proj-insurance-desc': 'An enterprise-oriented Spring Boot app calculating dynamic vehicle insurance policy quotes, exposed via REST APIs.',
-            'proj-ticket-desc': 'A Java data-structure-based reservation system managing movie and bus ticket booking, checking seat overlaps.',
+            'proj-eventdrive-desc': 'E-commerce microservices where order, payment, inventory, and notification services communicate asynchronously over Apache Kafka, deployable with Docker and Kubernetes.',
             
             // Seminars
             'seminars-title': 'Seminars & Conferences',
@@ -640,6 +636,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- PROJECT MODAL DATA & CONTROLS ---
     const projectDetails = {
+        'eventdrive': {
+            title: 'EventDrive-OrderStream: Event-Driven Microservices',
+            tech: 'Spring Boot 3.3, Apache Kafka, PostgreSQL, Docker Compose, Kubernetes',
+            role: {
+                'tr': 'Backend Geliştirici',
+                'en': 'Backend Developer'
+            },
+            desc: {
+                'tr': 'Dört Spring Boot servisinden oluşan bir sipariş akışı projesidir. Sipariş oluşunca ödeme servisi Kafka üzerinden haberdar olur; ödeme tamamlanınca stok ve bildirim servisleri devreye girer. Servisler birbirini doğrudan çağırmaz, sipariş, ödeme ve stok servisleri kendi verisini yönetir.',
+                'en': 'An order flow built from four Spring Boot services. When an order is created, the payment service picks it up through Kafka; once payment completes, the inventory and notification services take over. Services never call each other directly, and the order, payment, and inventory services each manage their own data.'
+            },
+            img: 'images/eventdrive_cover.svg',
+            repoLink: 'https://github.com/ahmetfurkankisacik/EventDrive-OrderStream',
+            liveLink: null
+        },
         'vaultconfig': {
             title: 'VaultConfig: Resilience & Circuit Breaker',
             tech: 'Spring Boot 3, Resilience4j, Spring Cloud Config Server',
@@ -711,7 +722,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 'en': 'An enterprise-grade web application automating real-estate rental and purchasing workflows, featuring role-based access security (Admin, Agent, Customer). It includes critical modules such as custom listing search parameters, booking calendar integration, and agency reporting tools.'
             },
             img: 'images/pretier_homes.webp',
-            liveLink: 'https://www.pretierhomes.com/'
+            // Site yeniden açılınca geri ekle: 'https://www.pretierhomes.com/'
+            liveLink: null
         },
         'sertifikasistemi': {
             title: 'Toplu Sertifika Sistemi',
@@ -741,34 +753,6 @@ document.addEventListener('DOMContentLoaded', () => {
             },
             img: 'images/software_engineering.webp',
             repoLink: 'https://github.com/ahmetfurkankisacik/School-Managment',
-            liveLink: null
-        },
-        'vehicleinsurance': {
-            title: 'Vehicle Insurance App',
-            tech: 'Java, Spring Boot, Spring Data JPA, Thymeleaf, MySQL, REST APIs',
-            role: {
-                'tr': 'Backend Mühendisi',
-                'en': 'Backend Engineer'
-            },
-            desc: {
-                'tr': 'Araç özellikleri (yaş, marka, kaza geçmişi) ve sürücü verilerine dayanarak sigorta primlerini hesaplayan Spring Boot uygulamasıdır. Form tabanlı web arayüzünün yanı sıra, dış servislerin entegre olabilmesi için kapsamlı REST API uç noktaları sunar.',
-                'en': 'A Spring Boot application calculating dynamic auto-insurance premium rates based on vehicle profiles (age, make, claim history) and client records. Delivers a responsive Thymeleaf-rendered web client along with secure, documentation-ready RESTful endpoints.'
-            },
-            img: 'images/backend_systems.webp',
-            liveLink: null
-        },
-        'ticketreservation': {
-            title: 'Ticket Reservation System',
-            tech: 'Java, Custom Search Algorithms, Data Structures',
-            role: {
-                'tr': 'Geliştirici',
-                'en': 'Developer'
-            },
-            desc: {
-                'tr': 'Sinema salonları ve otobüs seferleri için biletleme otomasyonudur. Çakışan koltuk atamalarını önlemek için özelleştirilmiş kuyruk ve haritalama veri yapıları kullanılmıştır. Arama algoritmaları ile kullanıcıların en uygun boş koltuğu bulmasını hedefler.',
-                'en': 'A ticketing and seating booking simulator for cinema theaters and coach trips. Features customized queue structures and hashing algorithms to prevent concurrency-related seat booking issues, maximizing seat allocation efficiency.'
-            },
-            img: 'images/software_engineering.webp',
             liveLink: null
         }
     };
@@ -1040,7 +1024,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         1. <strong style="color:#06b6d4;">Toplu Sertifika Sistemi</strong> (Next.js, Prisma, Excel Parser)<br/>
                         2. <strong style="color:#a855f7;">Pretier Homes</strong> (Spring Boot 3, React, JWT Security)<br/>
                         3. <strong style="color:#22c55e;">School Management App</strong> (Spring Boot REST API, JWT, PostgreSQL)<br/>
-                        4. <strong style="color:#eab308;">Vehicle Insurance App</strong> (Spring Boot REST API)
+                        4. <strong style="color:#eab308;">EventDrive OrderStream</strong> (Spring Boot 3, Apache Kafka)
                     </div>
                 `);
                 break;

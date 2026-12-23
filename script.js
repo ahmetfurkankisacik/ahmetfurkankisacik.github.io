@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // About
             'about-title': 'Hakkımda',
             'about-welcome': 'Kodla Geleceği Şekillendiren Bir Yazılımcı',
-            'about-p1': 'Burdur Mehmet Akif Ersoy Üniversitesi\'nde Bilgisayar Mühendisliği öğrencisiyim. Teorik mühendislik altyapımı yazılım eğitimi sektöründeki uzun süreli eğitmenlik tecrübemle birleştirerek, yazılım dünyasında sürdürülebilir ve yüksek kaliteli uygulamalar geliştiriyorum.',
+            'about-p1': 'Burdur Mehmet Akif Ersoy Üniversitesi\'nde Bilgisayar Mühendisliği son sınıf öğrencisiyim. Teorik mühendislik altyapımı yazılım eğitimi sektöründeki uzun süreli eğitmenlik tecrübemle birleştirerek, yazılım dünyasında sürdürülebilir ve yüksek kaliteli uygulamalar geliştiriyorum.',
             'about-p2': 'Teknolojik gelişmeleri yakından takip ederek topluluk seminerlerinde ve konferanslarda aktif konuşmacı olarak yer alıyor, bilgi paylaşımına değer veriyorum. Bugün, sektörel standartlarda temiz kod prensiplerine sadık kalarak modern yazılım projeleri üretmeye ve sistemleri optimize etmeye devam ediyorum.',
             'about-focus-title': 'Yakın Hedefim:',
             'about-focus-text': 'Mikroservislerde event-driven mimariler (Kafka/RabbitMQ) ve Kubernetes tabanlı bulut-yerli (cloud-native) orkestrasyon süreçlerinde uzmanlaşarak GitOps pratiklerini (ArgoCD) kurumsal sistemlere entegre etmek.',
@@ -67,6 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'skills-cat-backend': 'Backend Geliştirme',
             'skills-cat-frontend': 'Frontend Geliştirme',
             'skills-cat-db': 'Veritabanı & Bulut',
+            'skill-learning': '(Öğreniyor)',
             'skills-tools-title': 'Araçlar & Metodolojiler',
             
             // Experience / Timeline
@@ -76,10 +77,10 @@ document.addEventListener('DOMContentLoaded', () => {
             'cert-btk-desc': 'Ağ katmanları (OSI & TCP/IP), yönlendirme (routing), IP adresleme ve ağ altyapı mimarileri üzerine BTK Akademi çevrim içi uzmanlık eğitimini tamamlayarak sertifika almaya hak kazandı. (Sertifika No: 4qguejLvyw)',
             'exp-bt-date': 'Ağu 2026 - Devam Ediyor',
             'exp-bt-title': 'Yazılım Mühendisi',
-            'exp-bt-desc': 'BT Bilgi Teknolojileri A.Ş. bünyesinde yarı zamanlı yazılım mühendisi olarak kurumsal projelere destek sağlamaktayım.',
+            'exp-bt-desc': 'Yarı zamanlı ve uzaktan çalışıyorum. Kurumsal IT projelerinde Spring Boot tabanlı backend servisleri, REST API entegrasyonları ve veritabanı optimizasyonu geliştiriyorum.',
             'exp-allianz-date': 'Ağu 2026 - Devam Ediyor',
             'exp-allianz-title': 'Yazılım Mühendisi',
-            'exp-allianz-desc': 'Allianz bünyesinde yarı zamanlı yazılım mühendisi olarak aktif geliştirme süreçlerinde rol almaktayım.',
+            'exp-allianz-desc': 'Yarı zamanlı ve uzaktan çalışıyorum. Sigortacılık sektörüne yönelik kurumsal projelerde Java ve Spring Cloud ile servis mimarisi ve uygulama entegrasyonu geliştiriyorum.',
             'exp-0-date': 'Tem 2026 - Ağu 2026',
             'exp-0-title': 'Bilgi Teknolojisi Yaz Stajyeri',
             'exp-0-desc': 'Pegas Touristik bünyesinde gerçekleştirdiğim IT stajı kapsamında, şirketin geniş ağ ve sistem altyapısının yönetimi, izlenmesi ve operasyonel verimliliğinin artırılması süreçlerinde aktif rol aldım.',
@@ -89,8 +90,9 @@ document.addEventListener('DOMContentLoaded', () => {
             'exp-2-desc': 'Full Stack programları kapsamında Java, Spring Boot, React ve veritabanı sistemleri üzerine eğitmenlik yaptım. Eylül 2025\'te ayrılarak aktif sektöre geçiş yaptım.',
             'exp-3-title': 'Bootcamp Katılımcısı',
             'exp-3-desc': 'Yazılıma profesyonel başlangıcımı yaptığım 14 aylık yoğun program süresince 3 mini proje ve 1 staj (internship) projesini başarıyla tamamlayarak Full Stack geliştirici yeteneklerinin temelini attım.',
+            'exp-4-date': '2022 - Devam Ediyor',
             'exp-4-title': 'Bilgisayar Mühendisliği Lisansı',
-            'exp-4-desc': 'Bilgisayar bilimleri teorisi, algoritmalar, veri yapıları ve yazılım mühendisliği metodolojileri üzerine akademik eğitim alarak mühendislik yaklaşımımı güçlendirdim.',
+            'exp-4-desc': 'Bilgisayar bilimleri teorisi, algoritmalar, veri yapıları ve yazılım mühendisliği metodolojileri üzerine akademik eğitim alıyorum. Son sınıf öğrencisiyim, 2027 yılında mezun olmayı planlıyorum.',
             
             // Projects
             'projects-title': 'Projeler',
@@ -132,9 +134,8 @@ document.addEventListener('DOMContentLoaded', () => {
             'article-4-title': 'Bir Eğitmenin ve Yazılım Mühendisinin Gözünden: Distributed Tracing & Centralized Logging: Zipkin, ELK Stack ve Prometheus/Grafana İle Mikroservis İzlenebilirliği',
             'article-4-desc': 'Bir eğitmen ve yazılım mühendisinin gözünden: Mikroservis mimarilerinde distributed tracing (Trace ID / Span ID), Zipkin ile istek takibi ve ELK/Grafana ile merkezi izleme standartları rehber makalemiz yayında!',
             'article-5-title': 'Bir Eğitmenin ve Yazılım Mühendisinin Gözünden: Resilience4j & Fault-Tolerance Mimarisi: Circuit Breaker, Rate Limiter ve Bulkhead Standartları',
-            'article-5-desc': 'Bir eğitmen ve yazılım mühendisinin gözünden: Mikroservis mimarilerinde zincirleme kesintileri (Cascading Failures) önleyen Resilience4j Circuit Breaker, Rate Limiter, Bulkhead ve Spring Cloud Config standartları 17 Ağustos Pazartesi günü yayınlanacaktır.',
-            'article-upcoming-badge-aug10': 'Yakında (10 Ağustos)',
-            'article-upcoming-badge-aug17': 'Yakında (17 Ağustos)',
+            'article-5-desc': 'Bir eğitmen ve yazılım mühendisinin gözünden: Mikroservis mimarilerinde zincirleme kesintileri (Cascading Failures) önleyen Resilience4j Circuit Breaker, Rate Limiter, Bulkhead ve Spring Cloud Config standartları. Yakında yayında.',
+            'article-upcoming-badge': 'Yakında',
             'article-upcoming-btn': 'Hazırlanıyor...',
             'blog-read-btn': 'Medium\'da Oku',
             
@@ -191,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // About
             'about-title': 'About Me',
             'about-welcome': 'A Developer Shaping the Future with Code',
-            'about-p1': 'I am a Computer Engineering student at Burdur Mehmet Akif Ersoy University. Combining my theoretical engineering background with extensive teaching experience in the software education sector, I develop sustainable and high-quality applications in the software industry.',
+            'about-p1': 'I am a final-year Computer Engineering student at Burdur Mehmet Akif Ersoy University. Combining my theoretical engineering background with extensive teaching experience in the software education sector, I develop sustainable and high-quality applications in the software industry.',
             'about-p2': 'Constantly following tech trends, I actively speak at community seminars and conferences, highly valuing knowledge sharing. Today, I continue to build modern software projects and optimize systems while adhering to clean code standards.',
             'about-focus-title': 'Near-term Goal:',
             'about-focus-text': 'To master event-driven architectures (Kafka/RabbitMQ) and Kubernetes-based cloud-native orchestration for high availability (HA) and scalability in microservices, integrating GitOps practices (ArgoCD) into enterprise systems.',
@@ -205,6 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'skills-cat-backend': 'Backend Development',
             'skills-cat-frontend': 'Frontend Development',
             'skills-cat-db': 'Database & Cloud',
+            'skill-learning': '(Learning)',
             'skills-tools-title': 'Tools & Methodologies',
             
             // Experience / Timeline
@@ -214,10 +216,10 @@ document.addEventListener('DOMContentLoaded', () => {
             'cert-btk-desc': 'Successfully completed BTK Academy online training on network layers (OSI & TCP/IP model), routing, IP addressing, and infrastructure architecture. (Certificate ID: 4qguejLvyw)',
             'exp-bt-date': 'Aug 2026 - Present',
             'exp-bt-title': 'Software Engineer',
-            'exp-bt-desc': 'Working as a part-time Software Engineer at BT Bilgi Teknolojileri A.Ş., providing development support for enterprise projects.',
+            'exp-bt-desc': 'Part-time, remote. Building Spring Boot backend services, REST API integrations, and database optimizations for enterprise IT projects.',
             'exp-allianz-date': 'Aug 2026 - Present',
             'exp-allianz-title': 'Software Engineer',
-            'exp-allianz-desc': 'Working as a part-time Software Engineer at Allianz, participating in active software development processes.',
+            'exp-allianz-desc': 'Part-time, remote. Working on service architecture and application integration with Java and Spring Cloud for enterprise insurance projects.',
             'exp-0-date': 'Jul 2026 - Aug 2026',
             'exp-0-title': 'IT Summer Intern',
             'exp-0-desc': 'Completed an IT internship at Pegas Touristik, actively taking roles in managing and monitoring the company\'s extensive network and system infrastructure, and improving operational efficiency.',
@@ -227,8 +229,9 @@ document.addEventListener('DOMContentLoaded', () => {
             'exp-2-desc': 'Taught Java, Spring Boot, React, and database systems. Left in September 2025 to transition into the active software sector.',
             'exp-3-title': 'Bootcamp Graduate',
             'exp-3-desc': 'Began my professional software journey with an intensive 14-month bootcamp, successfully finishing 3 mini projects and 1 internship project, forming a strong foundation in Full Stack development.',
+            'exp-4-date': '2022 - Present',
             'exp-4-title': 'B.S. in Computer Engineering',
-            'exp-4-desc': 'Studying computer science theory, algorithms, data structures, and software engineering methodologies to reinforce analytical engineering approaches.',
+            'exp-4-desc': 'Studying computer science theory, algorithms, data structures, and software engineering methodologies. Final-year student, expected to graduate in 2027.',
             
             // Projects
             'projects-title': 'Projects',
@@ -239,6 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'project-view': 'View Details',
             'projects-more-git': 'You can find more projects and repositories on my GitHub page.',
             'proj-telemetry-desc': 'Distributed Tracing with Micrometer/Zipkin, Prometheus & Grafana metrics, and centralized logging observability suite.',
+            'proj-vaultconfig-desc': 'A fault-tolerant microservices project built with Resilience4j Circuit Breaker, Rate Limiter, Bulkhead, and Spring Cloud Config Server.',
             'proj-cloudvault-desc': 'Enterprise microservices project featuring Spring Cloud Gateway, OAuth2 & JWT Auth Server, and Apache Kafka Retry/DLQ resiliency patterns.',
             'proj-cleanarch-desc': 'Spring Boot 3 layered architecture principles, DTO data isolation, and global exception handling standards project.',
             'proj-pretier-desc': 'A comprehensive real-estate automation web application managing modern property rentals and buying lifecycles.',
@@ -269,9 +273,8 @@ document.addEventListener('DOMContentLoaded', () => {
             'article-4-title': 'From the Perspective of an Instructor & Software Engineer: Distributed Tracing & Centralized Logging with Zipkin, ELK Stack, and Prometheus/Grafana',
             'article-4-desc': 'From the perspective of an instructor and software engineer: Distributed tracing with Trace/Span IDs, request flow tracking with Zipkin, and centralized observability standards guide is now live!',
             'article-5-title': 'From the Perspective of an Instructor & Software Engineer: Resilience4j & Fault-Tolerance Architecture: Circuit Breakers, Rate Limiters, and Bulkheads',
-            'article-5-desc': 'From the perspective of an instructor and software engineer: Resilient microservice standards preventing cascading failures via Resilience4j Circuit Breaker, Rate Limiter, Bulkhead, and Spring Cloud Config launching Monday, August 17.',
-            'article-upcoming-badge-aug10': 'Coming Soon (Aug 10)',
-            'article-upcoming-badge-aug17': 'Coming Soon (Aug 17)',
+            'article-5-desc': 'From the perspective of an instructor and software engineer: Resilient microservice standards preventing cascading failures via Resilience4j Circuit Breaker, Rate Limiter, Bulkhead, and Spring Cloud Config. Coming soon.',
+            'article-upcoming-badge': 'Coming Soon',
             'article-upcoming-btn': 'In Progress...',
             'blog-read-btn': 'Read on Medium',
             
@@ -329,6 +332,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     el.innerHTML = langData[lang][key];
                 }
             }
+        });
+
+        // Swap links that have a separate version per language
+        document.querySelectorAll('[data-href-tr]').forEach(el => {
+            el.href = el.getAttribute('data-href-' + lang);
         });
 
         // Set Language toggle button text (show the opposite/next language text)
@@ -632,33 +640,50 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- PROJECT MODAL DATA & CONTROLS ---
     const projectDetails = {
+        'vaultconfig': {
+            title: 'VaultConfig: Resilience & Circuit Breaker',
+            tech: 'Spring Boot 3, Resilience4j, Spring Cloud Config Server',
+            role: {
+                'tr': 'Backend Geliştirici',
+                'en': 'Backend Developer'
+            },
+            desc: {
+                'tr': 'Mikroservis mimarilerinde zincirleme kesintileri önlemek için Resilience4j Circuit Breaker, Rate Limiter ve Bulkhead desenlerini uygulayan, yapılandırmasını Spring Cloud Config Server ile merkezi olarak yöneten dayanıklı (Fault-Tolerant) mikroservis projesidir.',
+                'en': 'A fault-tolerant microservices project that prevents cascading failures with Resilience4j Circuit Breaker, Rate Limiter, and Bulkhead patterns, with configuration managed centrally by Spring Cloud Config Server.'
+            },
+            img: 'images/backend_systems.webp',
+            repoLink: 'https://github.com/ahmetfurkankisacik/VaultConfig-Resilience',
+            liveLink: null
+        },
         'telemetryvault': {
             title: 'TelemetryVault: Distributed Tracing & Centralized Observability Suite',
             tech: 'Spring Boot 3.3, Micrometer Tracing, Zipkin, Prometheus, Grafana, ELK Stack, Docker Compose',
             role: {
-                'tr': 'Dağıtık Sistemler & İzlenebilirlik Mimarısı',
+                'tr': 'Dağıtık Sistemler & İzlenebilirlik Mimarı',
                 'en': 'Distributed Systems & Observability Architect'
             },
             desc: {
                 'tr': 'Mikroservis mimarilerinde distributed tracing (Trace ID / Span ID), Zipkin ile istek takibi, Prometheus & Grafana metrik izleme ve merkezi log yönetimi sunan kurumsal izlenebilirlik projesidir.',
                 'en': 'An enterprise observability architecture providing distributed tracing with Trace/Span IDs via Micrometer & Zipkin, real-time metrics monitoring using Prometheus & Grafana, and centralized logging.'
             },
-            img: 'images/backend_systems_cover.jpg',
-            liveLink: 'https://github.com/ahmetfurkankisacik/TelemetryVault-Observability'
+            img: 'images/backend_systems.webp',
+            repoLink: 'https://github.com/ahmetfurkankisacik/TelemetryVault-Observability',
+            liveLink: null
         },
         'cloudvault': {
             title: 'CloudVault-Security: Event-Driven Microservices & Kafka DLQ',
             tech: 'Spring Boot 3, Spring Cloud Gateway, OAuth2, JWT 0.12.5, Apache Kafka, Backoff Retry & DLQ, Docker Compose',
             role: {
-                'tr': 'Mikroservis & Güvenlik Mimarısı',
+                'tr': 'Mikroservis & Güvenlik Mimarı',
                 'en': 'Microservices & Security Architect'
             },
             desc: {
                 'tr': 'Spring Cloud Gateway reaktif yönlendirme, OAuth2/JWT yetkilendirme sunucusu ve Apache Kafka tabanlı asenkron mesajlaşma mimarisine sahip kurumsal mikroservis projesidir. Tüketici (Consumer) tarafında oluşan hataların kaybolmaması için Otomatik Tekrar Deneme (Backoff Retry) ve Dead Letter Queue (DLQ) karantina mekanizması kurgulanmıştır.',
                 'en': 'An enterprise microservices architecture featuring Spring Cloud Gateway, OAuth2/JWT Authorization Server, and Apache Kafka event-driven messaging. Implements Exponential Backoff Retry and Dead Letter Queue (DLQ) quarantine mechanisms to prevent message loss during processing failures.'
             },
-            img: 'images/jwt_code_snapshot.jpg',
-            liveLink: 'https://github.com/ahmetfurkankisacik/CloudVault-Security'
+            img: 'images/jwt_code_snapshot.webp',
+            repoLink: 'https://github.com/ahmetfurkankisacik/CloudVault-Security',
+            liveLink: null
         },
         'springcleanarch': {
             title: 'Spring Boot 3 Clean Architecture & REST API Demo',
@@ -671,7 +696,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 'tr': 'Bir eğitmen ve yazılım mühendisinin gözünden: Spring Boot projelerinde katmanlı mimari ilkeleri (Controller, Service, Repository), DTO veri izolasyonu ve @RestControllerAdvice ile sürdürülebilir global hata yönetimi standartlarını gösteren referans açık kaynak mimari projesidir.',
                 'en': 'A reference open-source architecture project demonstrating layered architecture principles (Controller, Service, Repository), DTO data isolation, and sustainable global exception handling standards with @RestControllerAdvice in Spring Boot 3.'
             },
-            img: 'images/medium_article_2_cover.jpg',
+            img: 'images/medium_article_2_cover.webp',
             liveLink: 'https://medium.com/@ahmetfurkankisacik/bir-e%C4%9Fitmen-ve-yaz%C4%B1l%C4%B1m-m%C3%BChendisinin-g%C3%B6z%C3%BCnden-spring-boot-projelerinde-katmanl%C4%B1-mimari-ilkeleri-66a9e5596352'
         },
         'pretierhomes': {
@@ -685,7 +710,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 'tr': 'Gayrimenkul kiralama ve satın alma süreçlerini otomatikleştiren, rol tabanlı güvenlik mimarisine (Admin, Emlakçı, Müşteri) sahip kurumsal seviyede bir web uygulamasıdır. İlan arama filtreleri, gelişmiş rezervasyon takvimi ve performans raporlama paneli gibi kritik bileşenleri barındırır.',
                 'en': 'An enterprise-grade web application automating real-estate rental and purchasing workflows, featuring role-based access security (Admin, Agent, Customer). It includes critical modules such as custom listing search parameters, booking calendar integration, and agency reporting tools.'
             },
-            img: 'images/pretier_homes.jpg',
+            img: 'images/pretier_homes.webp',
             liveLink: 'https://www.pretierhomes.com/'
         },
         'sertifikasistemi': {
@@ -699,8 +724,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 'tr': 'Kurumsal eğitimlerin ardından katılımcılara toplu sertifika üretmek için tasarlanmış bir Next.js uygulamasıdır. Kullanıcılar bir Excel dosyası yükleyerek yüzlerce katılımcı için aynı anda logo, imza ve özel unvanlar içeren PDF/Baskı formatında sertifikalar üretebilir.',
                 'en': 'A Next.js application designed to generate bulk certificates for participants following corporate trainings. Users can upload an Excel sheet to simultaneously output PDF/Print-ready certificates containing custom logos, signatures, and titles for hundreds of attendees.'
             },
-            img: 'images/sertifika_sistemi.jpg',
-            liveLink: 'https://sertifikauret.com.tr'
+            img: 'images/sertifika_sistemi.webp',
+            // SSL sertifikası düzelince geri aç: 'https://sertifikauret.com.tr'
+            liveLink: null
         },
         'schoolmanagement': {
             title: 'School Management App',
@@ -713,7 +739,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 'tr': 'Okul yönetim süreçlerini (öğrenci, öğretmen, ders kayıtları) en optimum düzeyde modellemek amacıyla yazılmış Java konsol uygulamasıdır. OOP kuralları (Miras alma, Kapsülleme, Çok biçimlilik) en derin seviyede kullanılmış ve katmanlı yazılım yapısı (controller, service, repository) uygulanmıştır.',
                 'en': 'A Java console application demonstrating clean software architecture applied to academic management procedures. Showcases deep implementation of Object Oriented Programming principles (Inheritance, Encapsulation, Polymorphism) and a multi-tiered structural system (controller, service, repository).'
             },
-            img: 'images/software_engineering.jpg',
+            img: 'images/software_engineering.webp',
+            repoLink: 'https://github.com/ahmetfurkankisacik/School-Managment',
             liveLink: null
         },
         'vehicleinsurance': {
@@ -727,7 +754,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 'tr': 'Araç özellikleri (yaş, marka, kaza geçmişi) ve sürücü verilerine dayanarak sigorta primlerini hesaplayan Spring Boot uygulamasıdır. Form tabanlı web arayüzünün yanı sıra, dış servislerin entegre olabilmesi için kapsamlı REST API uç noktaları sunar.',
                 'en': 'A Spring Boot application calculating dynamic auto-insurance premium rates based on vehicle profiles (age, make, claim history) and client records. Delivers a responsive Thymeleaf-rendered web client along with secure, documentation-ready RESTful endpoints.'
             },
-            img: 'images/backend_systems.jpg',
+            img: 'images/backend_systems.webp',
             liveLink: null
         },
         'ticketreservation': {
@@ -741,7 +768,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 'tr': 'Sinema salonları ve otobüs seferleri için biletleme otomasyonudur. Çakışan koltuk atamalarını önlemek için özelleştirilmiş kuyruk ve haritalama veri yapıları kullanılmıştır. Arama algoritmaları ile kullanıcıların en uygun boş koltuğu bulmasını hedefler.',
                 'en': 'A ticketing and seating booking simulator for cinema theaters and coach trips. Features customized queue structures and hashing algorithms to prevent concurrency-related seat booking issues, maximizing seat allocation efficiency.'
             },
-            img: 'images/software_engineering.jpg',
+            img: 'images/software_engineering.webp',
             liveLink: null
         }
     };
@@ -768,7 +795,14 @@ document.addEventListener('DOMContentLoaded', () => {
         modalTech.textContent = details.tech;
         modalRole.textContent = details.role[currentLang];
         
+        modalImg.alt = details.title;
+        const modalRepoLink = document.getElementById('modal-repo-link');
+        modalRepoLink.classList.toggle('hidden', !details.repoLink);
+        if (details.repoLink) modalRepoLink.href = details.repoLink;
+
         if (details.liveLink) {
+            const isArticle = details.liveLink.includes('medium.com');
+            document.getElementById('modal-live-label').textContent = isArticle ? langData[currentLang]['blog-read-btn'] : 'Live Demo';
             modalLiveLink.href = details.liveLink;
             modalLiveLink.classList.remove('hidden');
         } else {
@@ -1003,7 +1037,7 @@ document.addEventListener('DOMContentLoaded', () => {
             case 'projects':
                 appendTerminalLine(`
                     <div class="term-line-info">
-                        1. <strong style="color:#06b6d4;">Toplu Sertifika Sistemi</strong> (Next.js, Prisma, Excel Parser) - Canlı: http://31.77.112.28/<br/>
+                        1. <strong style="color:#06b6d4;">Toplu Sertifika Sistemi</strong> (Next.js, Prisma, Excel Parser)<br/>
                         2. <strong style="color:#a855f7;">Pretier Homes</strong> (Spring Boot 3, React, JWT Security)<br/>
                         3. <strong style="color:#22c55e;">School Management App</strong> (Java, Layered Architecture)<br/>
                         4. <strong style="color:#eab308;">Vehicle Insurance App</strong> (Spring Boot REST API)
@@ -1015,7 +1049,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 appendTerminalLine(`
                     <div class="term-line-info">
                         📧 E-posta: ahmetfurkankisacik@gmail.com<br/>
-                        📱 Telefon / WhatsApp: +90 533 928 09 96<br/>
+                        📱 Telefon / WhatsApp: +90 553 928 09 96<br/>
                         🌐 Web: https://ahmetfurkankisacik.com<br/>
                         💻 GitHub: https://github.com/ahmetfurkankisacik<br/>
                         👔 LinkedIn: https://www.linkedin.com/in/afkdev

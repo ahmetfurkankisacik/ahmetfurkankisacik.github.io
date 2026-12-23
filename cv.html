@@ -219,7 +219,29 @@
         }
 
         /* PRINT STYLES */
+        @page {
+            size: A4;
+            margin: 10mm 12mm;
+        }
         @media print {
+            .cv-header, .cv-section {
+                margin-bottom: 14px;
+            }
+            .cv-job, .cv-project {
+                margin-bottom: 8px;
+            }
+            .cv-summary {
+                line-height: 1.5;
+            }
+            .cv-job-list li {
+                margin-bottom: 3px;
+            }
+            .cv-job, .cv-project, .cv-job-list li {
+                break-inside: avoid;
+            }
+            .cv-section-title {
+                break-after: avoid;
+            }
             body {
                 background: #ffffff;
                 padding: 0;
@@ -266,7 +288,7 @@
         <section class="cv-section">
             <h2 class="cv-section-title">Profesyonel Özet</h2>
             <p class="cv-summary">
-                Eğitmenlik altyapısını aktif yazılım geliştirme saha deneyimi ile birleştiren <strong>Bilgisayar Mühendisi</strong>. 
+                Eğitmenlik altyapısını aktif yazılım geliştirme saha deneyimi ile birleştiren <strong>Yazılım Mühendisi</strong> ve Bilgisayar Mühendisliği son sınıf öğrencisi. 
                 <strong>Java / Spring Boot</strong> ekosisteminde güvenli (JWT, RBAC), katmanlı ve ölçeklenebilir arka plan (backend) mimarileri; 
                 <strong>Next.js &amp; React</strong> ile performans odaklı ön yüz (frontend) sistemleri geliştirmektedir. 
                 100+ öğrenciye yazılım mimarisi eğitimi vermiş, topluluk seminerlerinde konuşmacı olarak yer almıştır. 
@@ -292,19 +314,48 @@
             
             <div class="cv-job">
                 <div class="cv-job-header">
-                    <div class="cv-job-title">Yazılım Mühendisliği Stajyeri — <span class="cv-company">Pegas Turizm</span></div>
-                    <div class="cv-date">Temmuz 2026 — Halen | Antalya</div>
+                    <div class="cv-job-title">Yazılım Mühendisi — <span class="cv-company">BT Bilgi Teknolojileri A.Ş.</span></div>
+                    <div class="cv-date">Ağustos 2026 — Halen | Yarı Zamanlı, Uzaktan</div>
                 </div>
                 <ul class="cv-job-list">
-                    <li>Kurumsal turizm otomasyon sistemlerinin backend servislerinin optimize edilmesinde ve veritabanı sorgu performanslarının artırılmasında aktif rol almaktadır.</li>
-                    <li>Spring Boot tabanlı RESTful API uç noktalarının tasarımı ve güvenli veri iletişimi süreçlerine katkı sağlamaktadır.</li>
+                    <li>Kurumsal IT projelerinde Spring Boot tabanlı backend servisleri, REST API entegrasyonları ve veritabanı optimizasyonu geliştirmektedir.</li>
+                </ul>
+            </div>
+
+            <div class="cv-job">
+                <div class="cv-job-header">
+                    <div class="cv-job-title">Yazılım Mühendisi — <span class="cv-company">Allianz</span></div>
+                    <div class="cv-date">Ağustos 2026 — Halen | Yarı Zamanlı, Uzaktan</div>
+                </div>
+                <ul class="cv-job-list">
+                    <li>Sigortacılık sektörüne yönelik kurumsal projelerde Java ve Spring Cloud ile servis mimarisi ve uygulama entegrasyonu geliştirmektedir.</li>
+                </ul>
+            </div>
+
+            <div class="cv-job">
+                <div class="cv-job-header">
+                    <div class="cv-job-title">Bilgi Teknolojisi Yaz Stajyeri — <span class="cv-company">Pegas Touristik</span></div>
+                    <div class="cv-date">Temmuz 2026 — Ağustos 2026 | Antalya</div>
+                </div>
+                <ul class="cv-job-list">
+                    <li>Şirketin ağ ve sistem altyapısının yönetimi, izlenmesi ve operasyonel verimliliğinin artırılması süreçlerinde aktif rol aldı.</li>
+                </ul>
+            </div>
+
+            <div class="cv-job">
+                <div class="cv-job-header">
+                    <div class="cv-job-title">Teknoloji Okulu Stajyeri — <span class="cv-company">HangiKredi</span></div>
+                    <div class="cv-date">Mayıs 2025 — Temmuz 2025 | Uzaktan</div>
+                </div>
+                <ul class="cv-job-list">
+                    <li>3 aylık fintech programında finansal teknolojiler, mikroservis mimarileri ve güvenli ödeme sistemleri üzerine eğitim aldı, proje geliştirdi.</li>
                 </ul>
             </div>
 
             <div class="cv-job">
                 <div class="cv-job-header">
                     <div class="cv-job-title">Yazılım Eğitmeni &amp; Asistan — <span class="cv-company">Techpro Education</span></div>
-                    <div class="cv-date">2023 — 2025 | Remote</div>
+                    <div class="cv-date">Kasım 2022 — Eylül 2025 | Uzaktan</div>
                 </div>
                 <ul class="cv-job-list">
                     <li>100'den fazla öğrenciye Java, Nesne Yönelimli Programlama (OOP), Katmanlı Mimari ve Spring Framework temellerini uygulamalı projeler üzerinden aktardı.</li>
@@ -320,7 +371,7 @@
             
             <div class="cv-project">
                 <div class="cv-project-title">Toplu Sertifika Üretim ve Doğrulama Sistemi (Next.js 14, Prisma ORM, Excel Parser)</div>
-                <div class="cv-project-desc">Excel dosyalarındaki yüzlerce katılımcı verisini anlık okuyup PDF sertifikaları toplu üreten web uygulamasını geliştirdi. Sertifika teslim sürelerini <strong>%85 oranında kısalttı</strong>. (Canlı Demo: <a href="http://31.77.112.28/" target="_blank">31.77.112.28</a>)</div>
+                <div class="cv-project-desc">Excel dosyalarındaki yüzlerce katılımcı verisini anlık okuyup PDF sertifikaları toplu üreten web uygulamasını geliştirdi. Sertifika teslim sürelerini <strong>%85 oranında kısalttı</strong>.</div>
             </div>
 
             <div class="cv-project">
@@ -340,7 +391,7 @@
             <div class="cv-job">
                 <div class="cv-job-header">
                     <div class="cv-job-title">Bilgisayar Mühendisliği (Lisans) — <span class="cv-company">Burdur Mehmet Akif Ersoy Üniversitesi</span></div>
-                    <div class="cv-date">2022 — Halen</div>
+                    <div class="cv-date">2022 — 2027 (Son Sınıf)</div>
                 </div>
             </div>
             <ul class="cv-job-list" style="margin-top: 8px;">
